@@ -1,3 +1,5 @@
+import Icon from './Icon'
+import { faEye, faEyeSlash, faFloppyDisk, faPlus, faTrash, faUserPlus, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { useState } from 'react'
 
 const uid = () => Math.random().toString(36).slice(2, 10)
@@ -43,21 +45,21 @@ export default function Editor({ app, onSave, onClose }) {
                   <input className="input" aria-label="Key name" placeholder="Key name (API key)" required pattern=".*\S.*" value={k.name} onChange={e => setKey(a.id, k.id, 'name', e.target.value)} />
                   <input className="input" aria-label="Secret code" placeholder="Secret code" type={show ? 'text' : 'password'} autoComplete="new-password" required value={k.value} onChange={e => setKey(a.id, k.id, 'value', e.target.value)} />
                 </div>
-                {a.keys.length > 1 && <button type="button" aria-label="Remove key" onClick={() => patch(a.id, x => ({ keys: x.keys.filter(y => y.id !== k.id) }))}>✕</button>}
+                {a.keys.length > 1 && <button type="button" aria-label="Remove key" onClick={() => patch(a.id, x => ({ keys: x.keys.filter(y => y.id !== k.id) }))}><Icon i={faXmark} /></button>}
               </div>
             ))}
             <div className="flex justify-between text-sm">
-              <button type="button" className="text-cobalt" onClick={() => patch(a.id, x => ({ keys: [...x.keys, newKey()] }))}>Add key</button>
-              {accounts.length > 1 && <button type="button" className="text-red-700" onClick={() => setAccounts(list => list.filter(x => x.id !== a.id))}>Remove account</button>}
+              <button type="button" className="text-cobalt" onClick={() => patch(a.id, x => ({ keys: [...x.keys, newKey()] }))}><Icon i={faPlus} /> Add key</button>
+              {accounts.length > 1 && <button type="button" className="text-red-700" onClick={() => setAccounts(list => list.filter(x => x.id !== a.id))}><Icon i={faTrash} /> Remove account</button>}
             </div>
           </fieldset>
         ))}
-        <button type="button" className="ghost w-full" onClick={() => setAccounts(list => [...list, newAccount()])}>Add account</button>
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={show} onChange={e => setShow(e.target.checked)} /> Show secrets</label>
+        <button type="button" className="ghost w-full" onClick={() => setAccounts(list => [...list, newAccount()])}><Icon i={faUserPlus} /> Add account</button>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={show} onChange={e => setShow(e.target.checked)} /> <Icon i={show ? faEye : faEyeSlash} /> Show secrets</label>
         {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
         <div className="flex justify-end gap-2">
-          <button type="button" className="ghost" onClick={onClose}>Cancel</button>
-          <button className="btn" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
+          <button type="button" className="ghost" onClick={onClose}><Icon i={faXmark} /> Cancel</button>
+          <button className="btn" disabled={busy}><Icon i={faFloppyDisk} /> {busy ? 'Saving…' : 'Save'}</button>
         </div>
       </form>
     </div>
