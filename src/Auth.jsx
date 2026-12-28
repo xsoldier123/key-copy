@@ -1,6 +1,4 @@
 import Icon from './Icon'
-import { faArrowLeft, faCircleQuestion, faPaperPlane, faRightToBracket, faUserPlus } from '@fortawesome/free-solid-svg-icons'
-import { faGoogle } from '@fortawesome/free-brands-svg-icons'
 import Install from './Install'
 import { useState } from 'react'
 import { createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth'
@@ -36,13 +34,13 @@ export default function Auth() {
       <form onSubmit={submit} className="space-y-3">
         <input className="input" type="email" aria-label="Email" placeholder="Email" required value={email} onChange={e => setEmail(e.target.value)} />
         {mode !== 'forgot' && <input className="input" type="password" aria-label="Password" placeholder="Password" required minLength={6} value={password} onChange={e => setPassword(e.target.value)} />}
-        <button className="btn w-full" disabled={busy}><Icon i={mode === 'forgot' ? faPaperPlane : mode === 'signup' ? faUserPlus : faRightToBracket} /> {mode === 'forgot' ? 'Send reset link' : titles[mode]}</button>
+        <button className="btn w-full" disabled={busy}><Icon name={mode === 'forgot' ? 'send' : mode === 'signup' ? 'userPlus' : 'login'} /> {mode === 'forgot' ? 'Send reset link' : titles[mode]}</button>
       </form>
-      {mode !== 'forgot' && <button className="ghost mt-3 w-full" disabled={busy} onClick={() => run(() => signInWithPopup(auth, google))}><Icon i={faGoogle} /> Continue with Google</button>}
+      {mode !== 'forgot' && <button className="ghost mt-3 w-full" disabled={busy} onClick={() => run(() => signInWithPopup(auth, google))}><Icon name="globe" /> Continue with Google</button>}
       {msg && <p role="status" className="mt-3 text-sm">{msg}</p>}
       <div className="mt-6 flex justify-between text-sm text-cobalt">
-        <button onClick={() => go(mode === 'login' ? 'signup' : 'login')}><Icon i={mode === 'login' ? faUserPlus : faArrowLeft} /> {mode === 'login' ? 'Create account' : 'Back to log in'}</button>
-        {mode === 'login' && <button onClick={() => go('forgot')}><Icon i={faCircleQuestion} /> Forgot password?</button>}
+        <button onClick={() => go(mode === 'login' ? 'signup' : 'login')}><Icon name={mode === 'login' ? 'userPlus' : 'back'} /> {mode === 'login' ? 'Create account' : 'Back to log in'}</button>
+        {mode === 'login' && <button onClick={() => go('forgot')}><Icon name="help" /> Forgot password?</button>}
       </div>
       <Install className="ghost mt-6 w-full" />
     </main>
